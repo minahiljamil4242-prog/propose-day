@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Propose Day 💍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fbd3e9, #bb377d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    width: 92%;
+    max-width: 420px;
+    padding: 30px 22px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 1.5s ease;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    color: #bb377d;
+    font-size: 30px;
+    margin-bottom: 18px;
+  }
+
+  p {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .question {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #bb377d;
+    margin: 20px 0 14px;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 8px 0;
+  }
+
+  .accept {
+    background: #bb377d;
+    color: white;
+  }
+
+  .reject {
+    background: #eee;
+    color: #555;
+  }
+
+  .love-message {
+    display: none;
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #bb377d;
+    animation: pop 0.6s ease forwards;
+  }
+
+  .reject-message {
+    display: none;
+    margin-top: 16px;
+    font-size: 16px;
+    color: #777;
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 22px;
+    animation: floatUp 5s linear forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes floatUp {
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Propose Day 💍</h1>
+
+  <p>
+    Janeman, you make me feel happy, safe, and understood. I love everything about you—your patience, your efforts, and the way you always try to make me smile.
+  </p>
+
+  <p>
+    Since 2024, you’ve been real in a world that pretends. Your trust and love have made my life better.
+  </p>
+
+  <p>
+    I don’t need a special day to choose you—but today, I want to say it again.
+  </p>
+
+  <div class="question">
+    Will you be mine forever? 💍
+  </div>
+
+  <button class="accept" onclick="acceptLove()">Accept ❤️</button>
+  <button class="reject" onclick="rejectLove()">Reject 🙈</button>
+
+  <div class="love-message" id="love">
+    I love you ❤️
+  </div>
+
+  <div class="reject-message" id="rejectMsg">
+    That’s okay… my feelings stay the same 🤍
+  </div>
+</div>
+
+<script>
+  function acceptLove() {
+    document.getElementById("love").style.display = "block";
+    document.getElementById("rejectMsg").style.display = "none";
+
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = i % 4 === 0 ? "💍" : "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+  }
+
+  function rejectLove() {
+    document.getElementById("rejectMsg").style.display = "block";
+    document.getElementById("love").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
